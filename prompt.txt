@@ -1,0 +1,87 @@
+Build a professional full-stack developer portfolio website with the following specifications:
+
+## Tech Stack
+- Next.js 14 (App Router)
+- Tailwind CSS v3
+- Framer Motion (animations)
+- Shadcn/UI (component library)
+- TypeScript
+
+## Setup
+1. Initialize: `npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir`
+2. Install Shadcn/UI: `npx shadcn@latest init` (use Default style, Zinc base color, CSS variables)
+3. Install dependencies: `npm install framer-motion lucide-react next-themes next-intl`
+4. Install required Shadcn components: button, card, badge, separator, sheet, navigation-menu
+
+## Pages & Sections
+Build all sections as separate components in `src/components/sections/`:
+
+1. **Navbar** - Sticky, blur backdrop, smooth hide on scroll down/show on scroll up, bilingual EN/ID language toggle, dark mode is default (no toggle needed)
+
+2. **Hero** - Full viewport height, animated headline with typewriter effect, subtitle, CTA buttons ("View Projects" + "Contact Me"), subtle animated background (floating particles or gradient mesh)
+
+3. **About** - Two column layout: placeholder avatar left, bio text right. Include years of experience, location placeholder, and a "Download CV" button
+
+4. **Skills** - Grouped by category (Frontend, Backend, Database, DevOps/Tools). Each skill as a badge/pill with hover effect. Categories: 
+   - Frontend: React, Next.js, TypeScript, Tailwind CSS
+   - Backend: Node.js, Express, Python, REST API
+   - Database: PostgreSQL, MongoDB, Redis
+   - Tools: Git, Docker, Vercel, Figma
+
+5. **Projects** - Masonry or grid layout, 6 placeholder project cards each with: thumbnail placeholder, title, description, tech stack badges, GitHub link + Live demo link buttons, hover overlay effect
+
+6. **Blog** - 3 placeholder blog post cards with: cover image placeholder, title, excerpt, date, read time, category badge
+
+7. **Contact** - Split layout: left side has contact info (email, LinkedIn, GitHub placeholders) + social icons, right side has contact form (name, email, subject, message) with form validation
+
+8. **Footer** - Minimal, logo/name, nav links, social links, copyright
+
+## Design Requirements
+- Color scheme: Pure dark background (#09090b), accent color electric blue (#3b82f6) with purple gradient (#8b5cf6)
+- Typography: Inter font (via next/font)
+- All text bilingual EN/ID — use a simple context/hook for language switching, toggle in navbar
+- Scroll-triggered animations on all sections using Framer Motion (fade up on enter viewport)
+- Smooth hover effects on all interactive elements
+- Custom scrollbar styling
+- Section transitions with subtle dividers
+
+## Animation Details (Framer Motion)
+- Navbar: slide down on mount
+- Hero: staggered text reveal
+- Sections: fade + slide up when entering viewport (use `whileInView`)
+- Cards: scale up slightly on hover
+- Buttons: subtle scale + glow on hover
+- Page load: smooth fade in
+
+## Code Structure
+
+src/
+├── app/
+│ ├── layout.tsx
+│ ├── page.tsx
+│ └── globals.css
+├── components/
+│ ├── sections/
+│ │ ├── Navbar.tsx
+│ │ ├── Hero.tsx
+│ │ ├── About.tsx
+│ │ ├── Skills.tsx
+│ │ ├── Projects.tsx
+│ │ ├── Blog.tsx
+│ │ ├── Contact.tsx
+│ │ └── Footer.tsx
+│ └── ui/ (shadcn components)
+├── context/
+│ └── LanguageContext.tsx
+├── hooks/
+│ └── useLanguage.ts
+└── lib/
+└── utils.ts
+
+
+## Important Notes
+- Use placeholder text [EN] and [ID] for all bilingual content so it's easy to find and replace
+- All images use Next.js Image component with placeholder divs (bg-zinc-800)
+- Mobile fully responsive with hamburger menu (use Shadcn Sheet component)
+- Run `npm run dev` after completing all files
+- Make sure no TypeScript errors before finishing
