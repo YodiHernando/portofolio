@@ -1,56 +1,62 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUp, Code2, GitFork as Github, Link2 as Linkedin, Mail } from "lucide-react";
-import { Separator } from "@/components/ui/separator";
+import { GitFork as GithubIcon, Link2 as LinkedinIcon, Mail } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
 import { PROFILE } from "@/lib/profile";
 
-const footerLinks = [
-  { href: "#about", en: "About", id: "Tentang" },
-  { href: "#skills", en: "Skills", id: "Keahlian" },
-  { href: "#projects", en: "Projects", id: "Proyek" },
-  { href: "#contact", en: "Contact", id: "Kontak" },
-] as const;
-
 export function Footer() {
-  const { language, pick } = useLanguage();
-  const year = new Date().getFullYear();
+  const { pick } = useLanguage();
 
   return (
-    <footer className="border-t border-white/[0.06] bg-[#070709]">
-      <div className="section-shell py-10">
-        <div className="flex flex-col items-center justify-between gap-8 md:flex-row">
-          <a href="#home" className="flex items-center gap-2 font-semibold text-white">
-            <span className="flex size-9 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400"><Code2 className="size-[18px]" /></span>
-            {PROFILE.firstName}<span className="-ml-2 text-blue-400">.</span>dev
-          </a>
-          <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-            {footerLinks.map((link) => (
-              <a key={link.href} href={link.href} className="text-sm text-zinc-500 transition hover:text-white">
-                {link[language]}
-              </a>
-            ))}
-          </nav>
-          <div className="flex items-center gap-2">
-            {[
-              { href: PROFILE.githubUrl, label: "GitHub", Icon: Github },
-              { href: PROFILE.linkedinUrl, label: "LinkedIn", Icon: Linkedin },
-              { href: `mailto:${PROFILE.email}`, label: "Email", Icon: Mail },
-            ].map(({ href, label, Icon }) => (
-              <motion.a key={label} href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noreferrer" whileHover={{ y: -2, scale: 1.05 }} className="flex size-9 items-center justify-center rounded-full border border-zinc-800 text-zinc-500 transition hover:border-blue-500/30 hover:text-blue-400" aria-label={label}>
-                <Icon className="size-4" />
-              </motion.a>
-            ))}
+    <footer className="border-t border-[#27272A] bg-zinc-950">
+      <div className="section-shell py-8">
+        <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p className="text-xs text-zinc-600">
+              {pick({
+                en: "Designed & built while learning.",
+                id: "Dirancang & dibangun sambil belajar.",
+              })}
+            </p>
+            <p className="mt-1 text-[11px] text-zinc-700">
+              &copy; {new Date().getFullYear()} {PROFILE.name}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-4">
+            <a
+              href={PROFILE.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-zinc-600 transition-colors hover:text-zinc-400"
+              aria-label="GitHub"
+            >
+              <GithubIcon className="size-4" />
+            </a>
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-zinc-600 transition-colors hover:text-zinc-400"
+              aria-label="LinkedIn"
+            >
+              <LinkedinIcon className="size-4" />
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="text-zinc-600 transition-colors hover:text-zinc-400"
+              aria-label="Email"
+            >
+              <Mail className="size-4" />
+            </a>
           </div>
         </div>
-        <Separator className="my-8 bg-zinc-900" />
-        <div className="flex flex-col items-center justify-between gap-4 text-center text-xs text-zinc-600 sm:flex-row sm:text-left">
-          <p>© {year} {PROFILE.name}. {pick({ en: "All rights reserved.", id: "Hak cipta dilindungi." })}</p>
-          <p>{pick({ en: "Designed & built while learning in Batam.", id: "Dirancang & dibangun sambil belajar di Batam." })}</p>
-          <motion.a href="#home" whileHover={{ y: -2 }} className="inline-flex items-center gap-1.5 text-zinc-500 transition hover:text-blue-400">
-            {pick({ en: "Back to top", id: "Kembali ke atas" })} <ArrowUp className="size-3.5" />
-          </motion.a>
+
+        <div className="mt-8 flex gap-6 text-xs text-zinc-700">
+          <a href="#home" className="underline-offset-4 transition-colors hover:text-zinc-500 hover:underline">Home</a>
+          <a href="#about" className="underline-offset-4 transition-colors hover:text-zinc-500 hover:underline">About</a>
+          <a href="#projects" className="underline-offset-4 transition-colors hover:text-zinc-500 hover:underline">Projects</a>
+          <a href="#contact" className="underline-offset-4 transition-colors hover:text-zinc-500 hover:underline">Contact</a>
         </div>
       </div>
     </footer>

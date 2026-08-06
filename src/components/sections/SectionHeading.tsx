@@ -23,10 +23,10 @@ export function SectionHeading({
       transition={{ duration: 0.55 }}
       className={align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}
     >
-      <p className="mb-3 text-xs font-semibold uppercase tracking-[0.26em] text-blue-400">
+      <p className="mb-3 text-[11px] font-semibold tracking-[0.18em] text-zinc-500">
         {eyebrow}
       </p>
-      <h2 className="text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-5xl">
+      <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
         {title}
       </h2>
       {description ? (
