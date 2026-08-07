@@ -106,11 +106,17 @@ export function About() {
           {/* Right: visual card */}
           <AnimatedEntry delay={0.1}>
             <div className="relative mt-2 lg:mt-10">
-              <div className="overflow-hidden border border-[#27272A] bg-[#0C0C0E]">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0C0E]">
-                  <div className="absolute left-[42%] top-[40%] flex size-40 -translate-x-1/2 -translate-y-1/2 items-center justify-center font-serif text-6xl tracking-[-0.08em] text-zinc-300/20">
-                    YH
-                  </div>
+              <div className="overflow-hidden border border-[#27272A] bg-[#0C0C0E] rounded-xl">
+                <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0C0E] p-6">
+                  <img
+                    src="/image/Omari2.jpg"
+                    alt={PROFILE.name}
+                    className="absolute inset-0 size-full object-cover -translate-y-4 scale-75 rounded-2xl"
+                    style={{
+                      maskImage: "radial-gradient(circle at center, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 70%)",
+                      WebkitMaskImage: "radial-gradient(circle at center, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 70%)",
+                    }}
+                  />
                   <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-[0.375rem] border border-[#27272A] bg-[#18181B]/80 p-3">
                     <span className="flex size-9 items-center justify-center rounded-[0.375rem] border border-[#27272A] bg-[#18181B] text-zinc-500">
                       <BookOpen className="size-[16px]" />

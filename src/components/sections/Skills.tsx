@@ -85,7 +85,7 @@ export function Skills() {
           </h2>
         </AnimatedEntry>
 
-        <div className="mt-14 grid grid-cols-2 gap-4">
+        <div className="mt-14 grid gap-4 sm:gap-6" style={{gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))"}}>
           {skillGroups.map((group, index) => (
             <SkillCard key={group.key} group={group} delay={index * 0.08} />
           ))}

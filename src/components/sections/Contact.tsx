@@ -74,47 +74,47 @@ export function Contact() {
           <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-400">
             {pick({
               en: "Want to talk about technology, campus life, or a project? Send a note here and your email app will prepare the message.",
-              id: "Ingin ngobrol tentang teknologi, dunia kuliah, atau sebuah proyek? Isi pesan di sini dan aplikasi email Anda akan menyiapkannya.}",
+              id: "Ingin ngobrol tentang teknologi, dunia kuliah, atau sebuah proyek? Isi pesan di sini dan aplikasi email Anda akan menyiapkannya.",
             })}
           </p>
         </AnimatedEntry>
 
-        <div className="mt-14 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+        <div className="mt-14 grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
           <AnimatedEntry delay={0.1}>
             <p className="text-sm font-medium text-white">{pick({ en: "Direct channels", id: "Saluran langsung" })}</p>
             <div className="mt-5 space-y-2.5">
-              <a href={`mailto:${PROFILE.email}`} className="group flex items-center gap-4 rounded border border-[#27272A] bg-zinc-950 p-4 transition-colors hover:border-zinc-700">
-                <span className="flex size-10 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500">
-                  <Mail className="size-4" />
+              <a href={`mailto:${PROFILE.email}`} className="group flex items-center gap-3 rounded border border-[#27272A] bg-zinc-950 p-3 transition-colors hover:border-zinc-700 sm:gap-4 sm:p-4">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500 sm:size-10">
+                  <Mail className="size-3.5 sm:size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] text-zinc-500">{pick({ en: "Email", id: "Email" })}</p>
-                  <p className="truncate text-sm font-medium text-zinc-200">{PROFILE.email}</p>
+                  <p className="text-[10px] sm:text-[11px] text-zinc-500">{pick({ en: "Email", id: "Email" })}</p>
+                  <p className="truncate text-xs sm:text-sm font-medium text-zinc-200">{PROFILE.email}</p>
                 </div>
-                <ArrowRight className="ml-auto size-4 shrink-0 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-zinc-300" />
+                <ArrowRight className="ml-auto size-3.5 shrink-0 sm:size-4 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-zinc-300" />
               </a>
-              <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded border border-[#27272A] bg-zinc-950 p-4 transition-colors hover:border-zinc-700">
-                <span className="flex size-10 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500">
-                  <LinkedinIcon className="size-4" />
+              <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded border border-[#27272A] bg-zinc-950 p-3 transition-colors hover:border-zinc-700 sm:gap-4 sm:p-4">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500 sm:size-10">
+                  <LinkedinIcon className="size-3.5 sm:size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] text-zinc-500">LinkedIn</p>
-                  <p className="truncate text-sm font-medium text-zinc-200">{PROFILE.linkedinLabel}</p>
+                  <p className="text-[10px] sm:text-[11px]">LinkedIn</p>
+                  <p className="truncate text-xs sm:text-sm font-medium text-zinc-200">{PROFILE.linkedinLabel}</p>
                 </div>
-                <ArrowRight className="ml-auto size-4 shrink-0 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-zinc-300" />
+                <ArrowRight className="ml-auto size-3.5 shrink-0 sm:size-4 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-zinc-300" />
               </a>
-              <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-4 rounded border border-[#27272A] bg-zinc-950 p-4 transition-colors hover:border-zinc-700">
-                <span className="flex size-10 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500">
-                  <GithubIcon className="size-4" />
+              <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded border border-[#27272A] bg-zinc-950 p-3 transition-colors hover:border-zinc-700 sm:gap-4 sm:p-4">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500 sm:size-10">
+                  <GithubIcon className="size-3.5 sm:size-4" />
                 </span>
                 <div className="min-w-0">
-                  <p className="text-[11px] text-zinc-500">GitHub</p>
-                  <p className="truncate text-sm font-medium text-zinc-200">{PROFILE.githubLabel}</p>
+                  <p className="text-[10px] sm:text-[11px]">GitHub</p>
+                  <p className="truncate text-xs sm:text-sm font-medium text-zinc-200">{PROFILE.githubLabel}</p>
                 </div>
-                <ArrowRight className="ml-auto size-4 shrink-0 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-zinc-300" />
+                <ArrowRight className="ml-auto size-3.5 shrink-0 sm:size-4 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-zinc-300" />
               </a>
             </div>
-            <div className="mt-6 flex items-center gap-2 text-sm text-zinc-500">
+            <div className="mt-4 flex items-center gap-2 text-xs text-zinc-500 sm:mt-6 sm:text-sm">
               <MapPin className="size-4 text-zinc-600" />
               {pick({ en: `Based in ${PROFILE.location}`, id: `Berdomisili di ${PROFILE.location}` })}
             </div>
