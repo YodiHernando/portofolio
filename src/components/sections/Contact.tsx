@@ -21,6 +21,7 @@ export function Contact() {
   const [values, setValues] = useState<FormValues>(initialValues);
   const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const updateField = (field: keyof FormValues, value: string) => {
     setValues((current) => ({ ...current, [field]: value }));
@@ -28,7 +29,7 @@ export function Contact() {
     setSubmitted(false);
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors: Partial<Record<keyof FormValues, string>> = {};
 
@@ -49,12 +50,26 @@ export function Contact() {
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      const emailBody = [`Name: ${values.name}`, `Email: ${values.email}`, "", values.message].join("\n");
-      const mailtoUrl = `mailto:${PROFILE.email}?subject=${encodeURIComponent(values.subject)}&body=${encodeURIComponent(emailBody)}`;
-
-      setSubmitted(true);
-      setValues(initialValues);
-      window.location.href = mailtoUrl;
+      setLoading(true);
+      try {
+        await fetch("https://formspree.io/f/xnpapbdw", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: values.name,
+            email: values.email,
+            subject: values.subject,
+            message: values.message,
+          }),
+        });
+        setSubmitted(true);
+        setValues(initialValues);
+        setTimeout(() => setSubmitted(false), 5000);
+      } catch {
+        setErrors({ message: pick({ en: "Failed to send. Please email directly.", id: "Gagal mengirim. Kirim langsung lewat email." }) });
+      } finally {
+        setLoading(false);
+      }
     }
   };
 
@@ -73,8 +88,8 @@ export function Contact() {
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-400">
             {pick({
-              en: "Want to talk about technology, campus life, or a project? Send a note here and your email app will prepare the message.",
-              id: "Ingin ngobrol tentang teknologi, dunia kuliah, atau sebuah proyek? Isi pesan di sini dan aplikasi email Anda akan menyiapkannya.",
+              en: "Want to talk about technology, campus life, or a project? Send a note here and I'll get back to you.",
+              id: "Ingin ngobrol tentang teknologi, dunia kuliah, atau sebuah proyek? Kirim pesan di sini dan saya akan membalasnya.",
             })}
           </p>
         </AnimatedEntry>
@@ -182,19 +197,26 @@ export function Contact() {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                   type="submit"
-                  className="inline-flex h-11 items-center gap-2 rounded bg-white px-5 text-sm font-medium text-black transition hover:bg-zinc-200 active:scale-[0.98] active:bg-zinc-300"
+                  disabled={loading}
+                  className="inline-flex h-11 items-center gap-2 rounded bg-white px-5 text-sm font-medium text-black transition hover:bg-zinc-200 active:scale-[0.98] active:bg-zinc-300 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <SendIcon className="size-4" />
-                  {pick({ en: "Send via Email", id: "Kirim lewat Email" })}
+                  {loading ? (
+                    <span>{pick({ en: "Sending...", id: "Mengirim..." })}</span>
+                  ) : (
+                    <>
+                      <SendIcon className="size-4" />
+                      {pick({ en: "Send Message", id: "Kirim Pesan" })}
+                    </>
+                  )}
                 </motion.button>
                 {submitted && (
                   <motion.p
                     initial={{ opacity: 0, x: -8 }}
                     animate={{ opacity: 1, x: 0 }}
                     role="status"
-                    className="text-sm text-zinc-400"
+                    className="text-sm text-[#33E092]"
                   >
-                    {pick({ en: "Opening email app...", id: "Membuka aplikasi email..." })}
+                    {pick({ en: "Message sent! I'll reply soon.", id: "Pesan terkirim! Saya akan membalas segera." })}
                   </motion.p>
                 )}
               </div>

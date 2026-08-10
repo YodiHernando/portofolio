@@ -30,11 +30,11 @@ Build all sections as separate components in `src/components/sections/`:
 
 5. **Projects** - Masonry or grid layout, 6 placeholder project cards each with: thumbnail placeholder, title, description, tech stack badges, GitHub link + Live demo link buttons, hover overlay effect
 
-6. **Blog** - 3 placeholder blog post cards with: cover image placeholder, title, excerpt, date, read time, category badge
+6. ~~**Blog**~~ - (not implemented — optional, add later if needed)
 
-7. **Contact** - Split layout: left side has contact info (email, LinkedIn, GitHub placeholders) + social icons, right side has contact form (name, email, subject, message) with form validation
+~~7. Contact~~ → updated to 6. below - Split layout: left side has contact info (email, LinkedIn, GitHub placeholders) + social icons, right side has contact form (name, email, subject, message) with form validation
 
-8. **Footer** - Minimal, logo/name, nav links, social links, copyright
+7. ~~8. Footer~~ - Minimal, logo/name, nav links, social links, copyright
 
 ## Design Requirements
 - Color scheme: Pure dark background (#09090b), accent color electric blue (#3b82f6) with purple gradient (#8b5cf6)
