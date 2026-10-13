@@ -47,9 +47,9 @@ function SkillCard({
 
   return (
     <AnimatedEntry delay={delay}>
-      <article className="rounded border border-[#27272A] bg-zinc-950 p-6 transition-colors duration-200 hover:border-zinc-700">
+      <article className="group rounded-2xl border border-white/[0.08] bg-white/[0.025] p-6 transition duration-200 hover:border-[#33E092]/25 hover:bg-white/[0.04]">
         <div className="flex items-start gap-4">
-          <span className="flex size-10 shrink-0 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500 transition group-hover:border-zinc-600 group-hover:text-zinc-200">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-white/[0.08] bg-white/[0.04] text-zinc-400 transition group-hover:border-[#33E092]/25 group-hover:text-[#bff4da]">
             <Icon className="size-4" />
           </span>
           <div className="min-w-0">
@@ -76,16 +76,16 @@ export function Skills() {
   const { pick } = useLanguage();
 
   return (
-    <section id="skills" className="border-t border-[#27272A]">
+    <section id="skills" className="border-t section-rule">
       <div className="section-shell section-spacing">
         <AnimatedEntry>
-          <p className="eyebrow mb-3">{pick({ en: "Capabilities", id: "Kapabilitas" })}</p>
-          <h2 className="text-balance text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+          <p className="editorial-label mb-4">{pick({ en: "Capabilities", id: "Kapabilitas" })}</p>
+          <h2 className="display-text max-w-3xl text-balance text-4xl font-semibold text-white sm:text-5xl lg:text-[3.5rem]">
             {pick({ en: "Skills and expertise", id: "Keahlian dan pengalaman" })}
           </h2>
         </AnimatedEntry>
 
-        <div className="mt-14 grid gap-4 sm:gap-6" style={{gridTemplateColumns: "repeat(auto-fit, minmax(min(280px, 100%), 1fr))"}}>
+        <div className="mt-12 grid gap-3 sm:grid-cols-2 sm:gap-4">
           {skillGroups.map((group, index) => (
             <SkillCard key={group.key} group={group} delay={index * 0.08} />
           ))}

@@ -18,14 +18,14 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky inset-x-0 top-0 z-50 border-b border-[#27272A] bg-zinc-950/95 backdrop-blur">
-      <div className="section-shell flex h-14 items-center justify-between sm:h-13">
+    <header className="sticky inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#0e100f]/85 backdrop-blur-xl">
+      <div className="section-shell flex h-16 items-center justify-between">
         <a
           href="#home"
           className="flex items-center gap-2 text-sm font-semibold tracking-tight text-white"
           aria-label={pick({ en: "Home", id: "Beranda" })}
         >
-          <span className="flex size-8 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-400 transition-colors duration-200 hover:border-zinc-600 hover:text-white">
+          <span className="flex size-8 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-zinc-300 transition-colors duration-200 hover:border-[#33E092]/40 hover:text-[#bff4da]">
             <Code2 className="size-[16px]" />
           </span>
           <span>

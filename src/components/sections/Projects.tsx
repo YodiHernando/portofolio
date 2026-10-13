@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ExternalLink, GitFork as GithubIcon } from "lucide-react";
+import { ExternalLink, GitFork as GithubIcon, X } from "lucide-react";
 import Image from "next/image";
 import { useLanguage } from "@/hooks/useLanguage";
 import { PROFILE } from "@/lib/profile";
@@ -63,6 +63,23 @@ function getScreenshotUrl(url: string | null): string {
 
 function ProjectModal({ project, onClose }: { project: typeof projects[number] & { screenshotUrl: string }; onClose: () => void }) {
   const { pick } = useLanguage();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButtonRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
 
   return (
     <motion.div
@@ -70,8 +87,9 @@ function ProjectModal({ project, onClose }: { project: typeof projects[number] &
       transition={{ duration: 0.2 }}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
       onClick={onClose}
+      role="presentation"
     >
-      <div className="overflow-hidden rounded-lg bg-zinc-950 border border-[#27272A] max-w-3xl w-full max-h-[90vh]">
+      <div role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="relative w-full max-w-3xl overflow-hidden rounded-xl border border-[#27272A] bg-zinc-950">
         <motion.div
           initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
           transition={{ duration: 0.25 }}
@@ -79,15 +97,24 @@ function ProjectModal({ project, onClose }: { project: typeof projects[number] &
           onClick={(e) => e.stopPropagation()}
           tabIndex={0}
         >
-          <div className="relative w-full h-64 bg-zinc-900">
+          <div className="relative h-64 w-full bg-zinc-900">
             <Image
               src={project.screenshotUrl}
               alt={`${pick(project.title)} screenshot`}
               fill className="object-cover" style={{ objectPosition: "top" }} unoptimized
             />
+            <button
+              ref={closeButtonRef}
+              type="button"
+              onClick={onClose}
+              aria-label={pick({ en: "Close project details", id: "Tutup detail proyek" })}
+              className="absolute right-4 top-4 z-10 inline-flex size-9 items-center justify-center rounded-full border border-white/15 bg-black/70 text-white backdrop-blur transition hover:bg-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#33E092]"
+            >
+              <X className="size-4" />
+            </button>
           </div>
           <div className="p-6 sm:p-8">
-            <h2 className="text-xl font-semibold tracking-tight text-white">{pick(project.title)}</h2>
+            <h2 id="project-dialog-title" className="text-xl font-semibold tracking-tight text-white">{pick(project.title)}</h2>
             <p className="mt-2 text-sm leading-6 text-zinc-400">{pick(project.description)}</p>
             <div className="mt-4 flex flex-wrap gap-1.5">
               {project.tech.map((tech) => (
@@ -122,29 +149,32 @@ export function Projects() {
   const [selectedProject, setSelectedProject] = useState<typeof projects[number] | null>(null);
 
   return (
-    <section id="projects" className="border-t border-[#27272A]">
+    <section id="projects" className="border-t section-rule">
       <div className="section-shell section-spacing">
         <AnimatedEntry>
-          <p className="eyebrow mb-3">{pick({ en: "Selected projects", id: "Proyek terpilih" })}</p>
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <p className="editorial-label mb-4">{pick({ en: "Selected projects", id: "Proyek terpilih" })}</p>
+          <h2 className="display-text text-balance text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
             {pick({ en: "Selected projects", id: "Proyek pilihan" })}
           </h2>
         </AnimatedEntry>
         <AnimatedEntry delay={0.1}>
           <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 underline underline-offset-4 transition hover:text-white">
+            className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 underline decoration-zinc-700 underline-offset-4 transition hover:text-white">
             {pick({ en: "View all on GitHub", id: "Lihat semua di GitHub" })}
           </a>
         </AnimatedEntry>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <div className="mt-10 grid gap-4 md:grid-cols-2 md:gap-5">
           {projects.map((project, index) => (
             <AnimatedEntry key={project.number} delay={index * 0.06}>
-            <article
-                className="group cursor-pointer rounded-lg border border-[#27272A] bg-zinc-950 transition-colors hover:border-zinc-700"
-                onClick={() => setSelectedProject(project)}
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-zinc-900">
+              <article className="group overflow-hidden rounded-2xl border border-white/[0.08] bg-[#101113] transition duration-300 hover:-translate-y-1 hover:border-[#33E092]/30 hover:bg-[#131614]">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  aria-label={pick({ en: `View ${pick(project.title)} details`, id: `Lihat detail ${pick(project.title)}` })}
+                  aria-haspopup="dialog"
+                  className="relative block aspect-[16/9] w-full overflow-hidden bg-zinc-900 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#33E092]"
+                >
                   <Image
                     src={getScreenshotUrl(project.liveUrl)}
                     alt={`${pick(project.title)} preview`}
@@ -153,16 +183,16 @@ export function Projects() {
                     placeholder="empty"
                   />
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <span className="text-7xl font-semibold tracking-[-0.08em] text-white/[0.06] transition duration-500 group-hover:scale-110">
+                    <span className="text-8xl font-semibold tracking-[-0.08em] text-white/[0.07] transition duration-500 group-hover:scale-110">
                       {project.number}
                     </span>
                   </div>
-                  <div className="absolute inset-0 bg-zinc-950/0 transition duration-300 group-hover:bg-zinc-950/30" />
-                </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101113]/45 via-transparent to-transparent opacity-70 transition duration-300 group-hover:opacity-100" />
+                </button>
 
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-base font-semibold tracking-tight text-white transition group-hover:text-white/80">
-                    {pick(project.title)}
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
+                  <h3 className="text-lg font-semibold tracking-tight text-white transition group-hover:text-[#bff4da]">
+                    <button type="button" onClick={() => setSelectedProject(project)} aria-haspopup="dialog" className="text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#33E092]">{pick(project.title)}</button>
                   </h3>
                   <p className="mt-2 text-sm leading-6 text-zinc-400 line-clamp-2">
                     {pick(project.description)}

@@ -52,7 +52,7 @@ export function Contact() {
     if (Object.keys(nextErrors).length === 0) {
       setLoading(true);
       try {
-        await fetch("https://formspree.io/f/xnpapbdw", {
+        const response = await fetch("https://formspree.io/f/xnpapbdw", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -62,6 +62,11 @@ export function Contact() {
             message: values.message,
           }),
         });
+
+        if (!response.ok) {
+          throw new Error("Contact form request failed");
+        }
+
         setSubmitted(true);
         setValues(initialValues);
         setTimeout(() => setSubmitted(false), 5000);
@@ -74,22 +79,22 @@ export function Contact() {
   };
 
   const inputClass = (hasError: boolean) =>
-    `mt-2 w-full rounded border bg-zinc-950 px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-[#33E092]/40 ${
+    `mt-2 w-full rounded-xl border bg-[#101211] px-4 py-3 text-sm text-white outline-none transition placeholder:text-zinc-600 focus:border-[#33E092]/50 focus:ring-2 focus:ring-[#33E092]/10 ${
       hasError ? "border-red-500" : "border-[#27272A] hover:border-zinc-700"
     }`;
 
   return (
-    <section id="contact" className="border-t border-[#27272A]">
+    <section id="contact" className="border-t section-rule">
       <div className="section-shell section-spacing">
         <AnimatedEntry>
-          <p className="eyebrow mb-3">{pick({ en: "Say hello", id: "Mari terhubung" })}</p>
-          <h2 className="text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+          <p className="editorial-label mb-4">{pick({ en: "Say hello", id: "Mari terhubung" })}</p>
+          <h2 className="display-text text-balance text-4xl font-semibold text-white sm:text-5xl lg:text-6xl">
             {pick({ en: "Let's connect", id: "Mari terhubung" })}
           </h2>
           <p className="mt-3 max-w-2xl text-sm leading-7 text-zinc-400">
             {pick({
               en: "Want to talk about technology, campus life, or a project? Send a note here and I'll get back to you.",
-              id: "Ingin ngobrol tentang teknologi, dunia kuliah, atau sebuah proyek? Kirim pesan di sini dan saya akan membalasnya.",
+              id: "Ingin ngobrol soal teknologi, kuliah, atau proyek? Kirim pesan, saya akan membalas.",
             })}
           </p>
         </AnimatedEntry>
@@ -98,7 +103,7 @@ export function Contact() {
           <AnimatedEntry delay={0.1}>
             <p className="text-sm font-medium text-white">{pick({ en: "Direct channels", id: "Saluran langsung" })}</p>
             <div className="mt-5 space-y-2.5">
-              <a href={`mailto:${PROFILE.email}`} className="group flex items-center gap-3 rounded border border-[#27272A] bg-zinc-950 p-3 transition-colors hover:border-zinc-700 sm:gap-4 sm:p-4">
+              <a href={`mailto:${PROFILE.email}`} className="group flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] p-3 transition-colors hover:border-[#33E092]/25 hover:bg-white/[0.04] sm:gap-4 sm:p-4">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500 sm:size-10">
                   <Mail className="size-3.5 sm:size-4" />
                 </span>
@@ -108,7 +113,7 @@ export function Contact() {
                 </div>
                 <ArrowRight className="ml-auto size-3.5 shrink-0 sm:size-4 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-zinc-300" />
               </a>
-              <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded border border-[#27272A] bg-zinc-950 p-3 transition-colors hover:border-zinc-700 sm:gap-4 sm:p-4">
+              <a href={PROFILE.linkedinUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] p-3 transition-colors hover:border-[#33E092]/25 hover:bg-white/[0.04] sm:gap-4 sm:p-4">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500 sm:size-10">
                   <LinkedinIcon className="size-3.5 sm:size-4" />
                 </span>
@@ -118,7 +123,7 @@ export function Contact() {
                 </div>
                 <ArrowRight className="ml-auto size-3.5 shrink-0 sm:size-4 text-zinc-600 transition group-hover:translate-x-1 group-hover:text-zinc-300" />
               </a>
-              <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded border border-[#27272A] bg-zinc-950 p-3 transition-colors hover:border-zinc-700 sm:gap-4 sm:p-4">
+              <a href={PROFILE.githubUrl} target="_blank" rel="noreferrer" className="group flex items-center gap-3 rounded-xl border border-white/[0.08] bg-white/[0.025] p-3 transition-colors hover:border-[#33E092]/25 hover:bg-white/[0.04] sm:gap-4 sm:p-4">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded border border-[#27272A] bg-zinc-900 text-zinc-500 sm:size-10">
                   <GithubIcon className="size-3.5 sm:size-4" />
                 </span>

@@ -34,11 +34,11 @@ export function About() {
   const { pick } = useLanguage();
 
   return (
-    <section id="about" className="border-t border-[#27272A]">
+    <section id="about" className="border-t section-rule">
       <div className="section-shell section-spacing">
         <AnimatedEntry>
-          <p className="eyebrow mb-3">{pick({ en: "About me", id: "Tentang saya" })}</p>
-          <h2 className="text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-[3.5rem]">
+          <p className="editorial-label mb-4">{pick({ en: "About me", id: "Tentang saya" })}</p>
+          <h2 className="display-text max-w-4xl text-4xl font-semibold text-white sm:text-5xl lg:text-[3.5rem]">
             {pick({
               en: "Learning seriously, one project at a time.",
               id: "Belajar dengan serius, satu proyek demi satu.",
@@ -60,7 +60,7 @@ export function About() {
                 <p>
                   {pick({
                     en: "This portfolio is a personal space to experiment, document my progress, and share what I build while learning. I'm still exploring the areas I want to study more deeply, so I value curiosity, consistency, and honest progress over big claims.",
-                    id: "Portofolio ini adalah ruang pribadi untuk bereksperimen, mencatat perkembangan, dan membagikan hal-hal yang saya bangun sambil belajar. Saya masih mengeksplorasi bidang yang ingin saya dalami, jadi saya lebih menghargai rasa ingin tahu, konsistensi, dan perkembangan yang jujur daripada klaim besar.",
+                    id: "Portofolio ini ruang untuk bereksperimen, mencatat perkembangan, dan berbagi karya pribadi. Saya masih mencari bidang yang ingin didalami, sambil menjaga rasa ingin tahu, konsistensi, dan proses belajar yang jujur.",
                   })}
                 </p>
               </div>
@@ -106,19 +106,15 @@ export function About() {
           {/* Right: visual card */}
           <AnimatedEntry delay={0.1}>
             <div className="relative mt-2 lg:mt-10">
-              <div className="overflow-hidden border border-[#27272A] bg-[#0C0C0E] rounded-xl">
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#0C0C0E] p-6">
+              <div className="overflow-hidden rounded-[1.5rem] border border-white/[0.08] bg-[#141715]">
+                <div className="relative aspect-[4/4.4] overflow-hidden bg-[radial-gradient(ellipse_at_50%_35%,rgba(51,224,146,0.12),transparent_65%)] p-6">
                   <img
                     src="/image/Omari2.jpg"
                     alt={PROFILE.name}
-                    className="absolute inset-0 size-full object-cover -translate-y-4 scale-75 rounded-2xl"
-                    style={{
-                      maskImage: "radial-gradient(circle at center, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 70%)",
-                      WebkitMaskImage: "radial-gradient(circle at center, rgba(0,0,0,1) 30%, rgba(0,0,0,0) 70%)",
-                    }}
+                    className="absolute inset-0 size-full object-cover object-center"
                   />
-                  <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-[0.375rem] border border-[#27272A] bg-[#18181B]/80 p-3">
-                    <span className="flex size-9 items-center justify-center rounded-[0.375rem] border border-[#27272A] bg-[#18181B] text-zinc-500">
+                  <div className="absolute inset-x-4 bottom-4 flex items-center gap-3 rounded-xl border border-white/10 bg-[#101311]/85 p-3.5 backdrop-blur-md">
+                    <span className="flex size-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.05] text-zinc-400">
                       <BookOpen className="size-[16px]" />
                     </span>
                     <div>

@@ -211,53 +211,60 @@ export function Hero() {
   };
 
   return (
-    <section id="home" className="relative min-h-[calc(100dvh-3.5rem)]">
+    <section id="home" className="relative min-h-[calc(100dvh-4rem)] overflow-hidden">
       <div className="section-shell mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12">
         <motion.div
           variants={ct}
           initial="hidden"
           animate="visible"
-          className="flex min-h-[calc(100dvh-3.5rem)] flex-col justify-center pt-20 pb-20 lg:flex-row lg:items-center"
+          className="flex min-h-[calc(100dvh-4rem)] flex-col justify-center pt-20 pb-20 lg:grid lg:grid-cols-[minmax(0,1.15fr)_minmax(360px,0.85fr)] lg:items-center lg:gap-12"
         >
-          <div className="flex-1 lg:pr-16">
+          <div className="min-w-0">
             <motion.div variants={it} className="mb-6">
-              <span className="inline-flex items-center gap-2 rounded border border-[#33E092]/20 accent-bg px-3 py-1.5 text-[11px] font-medium tracking-[0.18em] text-[#33E092]">
-                <span className="size-1.5 rounded-full bg-[#33E092]" />
-                Belajar - Membangun - Terbuka terhubung
+              <span className="inline-flex min-h-9 items-center gap-2 rounded-full border border-[#33E092]/20 bg-[#33E092]/[0.06] px-3.5 py-2 text-[10px] font-medium tracking-[0.12em] text-[#a7efce]">
+                <span className="size-1.5 rounded-full bg-[#33E092] shadow-[0_0_12px_rgba(51,224,146,0.75)]" />
+                {pick({ en: "Learning · Building · Open to connect", id: "Belajar · Membangun · Terbuka terhubung" })}
               </span>
             </motion.div>
             <motion.p
               variants={it}
-              className="mb-4 text-[11px] font-medium tracking-[0.24em] text-zinc-600 uppercase"
+              className="mb-5 text-[10px] font-medium tracking-[0.2em] text-zinc-500 uppercase"
             >
-              Mahasiswa Sistem Informasi - {PROFILE.location}
+              {pick({ en: "Information Systems student", id: "Mahasiswa Sistem Informasi" })} · {PROFILE.location}
             </motion.p>
             <motion.h1
               variants={it}
-              className="max-w-2xl text-5xl font-bold text-wrap balance tracking-tight text-white md:text-6xl lg:text-7xl"
+              className="display-text min-h-[3.8em] max-w-3xl text-[clamp(3.25rem,7vw,6.5rem)] font-semibold text-wrap balance text-white lg:min-h-[3.8em]"
+              aria-label={pick({ en: "I learn by building things for the web.", id: "Saya belajar sambil membangun produk web." })}
             >
-              Saya belajar dengan membangun berbagai hal di web.
+              {pick({
+                en: ["I learn by", "building", "things for", "the web."],
+                id: ["Saya belajar", "sambil", "membangun", "web."],
+              }).map((line) => (
+                <span key={line} className="lg:block">{line} </span>
+              ))}
             </motion.h1>
             <motion.p
               variants={it}
-              className="mt-5 max-w-2xl text-pretty text-base leading-7 text-zinc-400 sm:text-lg sm:leading-8"
+              className="mt-7 min-h-[9.8em] max-w-xl text-pretty text-[15px] leading-7 text-zinc-400 sm:min-h-[8em] sm:text-lg sm:leading-8 lg:min-h-[7em]"
             >
-              Saya berusia {PROFILE.age} tahun, dengan latar belakang PPLG di SMK, kini
-              mempelajari Sistem Informasi. Portofolio ini adalah tempat saya
-              mendokumentasikan hal-hal yang saya pelajari dan bangun.
+              {pick({
+                en: `I'm ${PROFILE.age}, with a vocational background in Software and Game Development, now studying Information Systems. I use this portfolio to share what I'm learning and building.`,
+                id: `Saya berusia ${PROFILE.age} tahun, dengan latar belakang PPLG di SMK, kini mempelajari Sistem Informasi. Portofolio ini adalah tempat saya mendokumentasikan hal-hal yang saya pelajari dan bangun.`,
+              })}
             </motion.p>
             <motion.div variants={it} className="mt-8 flex flex-wrap items-center gap-4">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-[0.375rem] bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:bg-zinc-200 active:bg-zinc-300 active:scale-[0.98]"
+                className="inline-flex items-center gap-2 rounded-full bg-[#d8f9e9] px-6 py-3 text-sm font-semibold text-[#10231a] transition duration-200 hover:-translate-y-0.5 hover:bg-white active:scale-[0.98]"
               >
-                Lihat Proyek <ArrowRight className="size-4" />
+                {pick({ en: "View projects", id: "Lihat proyek" })} <ArrowRight className="size-4" />
               </a>
               <a
                 href="#contact"
-                className="text-sm text-zinc-400 underline underline-offset-4 transition hover:text-white"
+                className="text-sm text-zinc-400 decoration-zinc-700 underline-offset-4 transition hover:text-white hover:underline"
               >
-                Hubungi Saya
+                {pick({ en: "Get in touch", id: "Hubungi saya" })}
               </a>
               <a
                 href={PROFILE.githubUrl}
@@ -270,7 +277,7 @@ export function Hero() {
               </a>
             </motion.div>
           </div>
-          <motion.div variants={it} className="mt-12 flex w-full flex-1 items-center justify-center lg:mt-0">
+          <motion.div variants={it} className="mt-12 flex w-full items-center justify-center lg:mt-0">
             <div
               className="relative w-full max-w-md lg:w-[420px]"
               onMouseMove={onMove}
@@ -282,7 +289,7 @@ export function Hero() {
               />
               <motion.div
                 style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-                className="relative rounded-2xl border border-zinc-800/60 bg-zinc-900/30 p-1.5"
+                className="relative rounded-2xl border border-zinc-700/50 bg-[#101411]/80 p-1.5 shadow-[0_30px_100px_rgba(0,0,0,0.35)]"
               >
                 <div className="spotlight relative overflow-hidden rounded-[10px] border border-zinc-800/80 bg-[#0c0c0e]">
                   <div className="flex items-center gap-1.5 border-b border-zinc-800/80 bg-zinc-900/40 px-4 py-2.5">
@@ -308,7 +315,7 @@ export function Hero() {
         animate={{ opacity: 1, y: [0, 6, 0] }}
         transition={{ opacity: { delay: 1 }, y: { duration: 1.5, repeat: Infinity, repeatType: "reverse" } }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 text-zinc-700 transition hover:text-zinc-400"
-        aria-label="Gulir ke tentang"
+        aria-label={pick({ en: "Scroll to about", id: "Gulir ke tentang" })}
       >
         <ArrowDown className="size-4" />
       </motion.a>
